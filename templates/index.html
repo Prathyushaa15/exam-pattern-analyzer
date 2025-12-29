@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exam Pattern Analyzer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        h2, h3 {
+            color: #2c3e50;
+        }
+        ul {
+            line-height: 1.8;
+        }
+        .easy { color: green; }
+        .medium { color: orange; }
+        .hard { color: red; }
+    </style>
+</head>
+
+<body>
+
+    <h2>📘 Exam Pattern Analyzer</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="pdfs" multiple required>
+        <button type="submit">Analyze</button>
+    </form>
+
+    <hr>
+
+    {% if topics %}
+        <h3>🔁 Most Repeated Topics</h3>
+        <ul>
+        {% for topic, count in topics %}
+            <li>{{ topic }} — {{ count }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if difficulty_stats %}
+        <h3>⚡ Difficulty Distribution</h3>
+        <ul>
+            <li class="easy">Easy : {{ difficulty_stats["Easy"] }}</li>
+            <li class="medium">Medium : {{ difficulty_stats["Medium"] }}</li>
+            <li class="hard">Hard : {{ difficulty_stats["Hard"] }}</li>
+        </ul>
+    {% endif %}
+
+    {% if question_levels %}
+        <h3>🧠 Questions with Difficulty Level</h3>
+        <ul>
+        {% for q, level in question_levels %}
+            <li class="{{ level|lower }}">
+                <b>[{{ level }}]</b> {{ q }}
+            </li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if predicted_topics %}
+        <h3>📈 Predicted Important Topics (Next Exam)</h3>
+        <ul>
+        {% for topic, score in predicted_topics %}
+            <li><b>{{ topic }}</b> → Expected Frequency: {{ score }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+
+</body>
+</html>
